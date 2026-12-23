@@ -368,7 +368,7 @@ manage_packages() {
             echo "Removed package '$ARG3' from .conf!"
             ;;
         online)
-            local reg_raw="https://raw.githubusercontent.com/bubzillabutts-tech2/steelscript/main/packages"
+            local reg_raw="https://raw.githubusercontent.com/bubzillabutts-tech22/steelscript/main/packages"
             echo "Fetching online Steel package registry..."
             local idx
             if ! idx="$(curl -fsSL --max-time 6 "$reg_raw/index.txt" 2>/dev/null)"; then
@@ -427,7 +427,7 @@ manage_packages() {
 }
 
 update_steel() {
-    local repo_url="https://github.com/bubzillabutts-tech2/steelscript.git"
+    local repo_url="https://github.com/bubzillabutts-tech22/steelscript.git"
     local local_ver
     local_ver="$(steel version 2>/dev/null | sed -E 's/.*v//; s/[[:space:]]//g')"
     local remote_ver

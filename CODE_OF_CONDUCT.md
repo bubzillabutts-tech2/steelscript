@@ -21,4 +21,4 @@ We are committed to making participation in **SteelScript** a welcoming, safe, a
 
 Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, issues, and other contributions that do not align with this Code of Conduct, and may temporarily or permanently ban contributors for inappropriate behavior.
 
-If you experience or witness unacceptable behavior, please report it by opening an issue or reaching out directly to the repository maintainer (`@bubzillabutts-tech2`).
+If you experience or witness unacceptable behavior, please report it by opening an issue or reaching out directly to the repository maintainer (`@bubzillabutts-tech22`).
