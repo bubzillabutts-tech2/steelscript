@@ -21,7 +21,7 @@
 
 ## Installation (Arch Linux)
 ```bash
-git clone https://github.com/bubzillabutts-tech/steelscript.git
+git clone https://github.com/bubzillabutts-tech2/steelscript.git
 cd steelscript
 makepkg -si
 ```
@@ -95,7 +95,7 @@ SteelScript uses `vMAJOR.MINOR.PATCH`:
 
 ## Community & Transparency
 
-* **Got ideas, games, or questions?** Jump into the [GitHub Discussions](https://github.com/bubzillabutts-tech/steelscript/discussions/1) tab!
+* **Got ideas, games, or questions?** Jump into the [GitHub Discussions](https://github.com/bubzillabutts-tech2/steelscript/discussions/1) tab!
 * **How it's built:** I designed the syntax, architecture, CLI workflow, and package system, using AI as a coding assistant to help write and iterate on the implementation.
 
 

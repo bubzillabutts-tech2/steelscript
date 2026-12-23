@@ -11,7 +11,7 @@ ARG4="$4"
 
 steel_fail() {
     mkdir -p "$HOME/.local/share/steel"
-    printf "[%s] [v5.2.0] [%s] WHAT: %s | FILE: %s | THING: %s | HOW: %s\n" "$(date "+%Y-%m-%d %H:%M:%S")" "$1" "$2" "$3" "$4" "$5" >> "$HOME/.local/share/steel/errors.log" 
+    printf "[%s] [v5.3.0] [%s] WHAT: %s | FILE: %s | THING: %s | HOW: %s\n" "$(date "+%Y-%m-%d %H:%M:%S")" "$1" "$2" "$3" "$4" "$5" >> "$HOME/.local/share/steel/errors.log" 
     local stage="$1" what="$2" file="$3" thing="$4" how="$5"
     local now="$(date '+%Y-%m-%d %H:%M:%S')"
     printf '\n============================================================\n[STEEL %s] %s\n  WHAT : %s\n  FILE : %s\n  THING: %s\n  HOW  : %s\n============================================================\n' "$stage" "$now" "$what" "$file" "$thing" "$how" >&2
@@ -20,7 +20,7 @@ steel_fail() {
 
 show_help() {
     printf '======================================================================\n'
-    printf '  STEEL TOOLCHAIN v5.2.0 — A simpler, Rust-inspired language (.st)\n'
+    printf '  STEEL TOOLCHAIN v5.3.0 — A simpler, Rust-inspired language (.st)\n'
     printf '======================================================================\n\n'
     printf 'PROJECT & PACKAGE COMMANDS:\n'
     printf '  steel new <name>                       Create a new Steel project (type=Steel+Project)\n'
@@ -174,7 +174,7 @@ doctor_cmd() {
 
 show_helpcode() {
     printf '======================================================================\n'
-    printf '  STEEL v5.2.0 (.st) LANGUAGE & STANDARD LIBRARY REFERENCE\n'
+    printf '  STEEL v5.3.0 (.st) LANGUAGE & STANDARD LIBRARY REFERENCE\n'
     printf '======================================================================\n\n'
     printf '1. FUNCTIONS, VARIABLES & CONTROL FLOW:\n'
     printf '  func main() = { ... }                    Entry point of every Steel program\n'
@@ -313,13 +313,12 @@ publish_target() {
     local np_json
     np_json="$(curl -fsSL --max-time 6 --data-binary @"$upload_file" -H "Content-Type: text/plain" -H "NP-Expiry: never" "$np_url" 2>/dev/null)"
     if [[ -n "$np_json" ]]; then
-        read -r share_url del_code < <(printf "%s" "$np_json" | python3 -c "import sys,json; d=json.load(sys.stdin); u=d.get('rawUrl') or d.get('raw_url') or (('https://nullpaste.org(d['id'])) if 'id' in d else ''); c=d.get('deleteCode') or d.get('delete_code') or ''; print(u, c)" 2>/dev/null)
+        read -r share_url del_code < <(printf "%s" "$np_json" | python3 -c "import sys,json; d=json.load(sys.stdin); u=d.get('rawUrl') or d.get('raw_url') or (('https://nullpaste.org' + d['id']) if 'id' in d else ''); c=d.get('deleteCode') or d.get('delete_code') or ''; print(u, c)" 2>/dev/null)
     fi
     if [[ ! "$share_url" =~ ^https?:// ]]; then
         local dp_url
         dp_url="$(curl -fsSL --max-time 8 -F "reqtype=fileupload" -F "fileToUpload=@$upload_file" "https://catbox.moe/user/api.php" 2>/dev/null | tr -d '\r\n')"
         [[ "$dp_url" =~ ^https?:// ]] && share_url="$dp_url" && dp_url=""
-        [[ "$dp_url" =~ ^https?:// ]] && share_url="${dp_url%/}/raw"
     fi
     if [[ ! "$share_url" =~ ^https?:// ]]; then
         local prs_url
@@ -369,7 +368,7 @@ manage_packages() {
             echo "Removed package '$ARG3' from .conf!"
             ;;
         online)
-            local reg_raw="https://https://githubusercontent.combubzillabutts-tech/steelscript/main/packages"
+            local reg_raw="https://raw.githubusercontent.com/bubzillabutts-tech2/steelscript/main/packages"
             echo "Fetching online Steel package registry..."
             local idx
             if ! idx="$(curl -fsSL --max-time 6 "$reg_raw/index.txt" 2>/dev/null)"; then
@@ -428,7 +427,7 @@ manage_packages() {
 }
 
 update_steel() {
-    local repo_url="https://github.com/bubzillabutts-tech/steelscript.git"
+    local repo_url="https://github.com/bubzillabutts-tech2/steelscript.git"
     local local_ver
     local_ver="$(steel version 2>/dev/null | sed -E 's/.*v//; s/[[:space:]]//g')"
     local remote_ver
@@ -572,7 +571,7 @@ FUNCTIONS:
   $base_name.${base_name}_hello()    Prints a greeting from $base_name
 ======================================================================
 
---- v5.2.0 DATA STRUCTURES & PATTERN MATCHING ---
+--- v5.3.0 DATA STRUCTURES & PATTERN MATCHING ---
   struct Player { x: float, y: float, hp: int }
   var p: Player = Player { x: 100.0, y: 200.0, hp: 100 }
   p.x = p.x + 5.0
@@ -608,11 +607,10 @@ HLP
     get) get_project_cmd ;;
     doctor) doctor_cmd ;;
     logs) logs_cmd ;;
-    version|--version|-v) echo "SteelScript v5.2.0" ;;
+    version|--version|-v) echo "SteelScript v5.3.0" ;;
     update) update_steel ;;
     easter) easter_cmd ;;
     helpcode) show_helpcode ;;
     help|--help|-h|"") [[ -n "$SUBCMD" ]] && show_package_help "$SUBCMD" || show_help ;;
-    --version|-v) echo "steel 5.2.0" ;;
     *) steel_fail "CLI ERROR" "Unknown command '$CMD'" "$PWD" "steel $CMD" "Run 'steel help' to see valid commands." ;;
 esac

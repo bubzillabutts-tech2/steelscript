@@ -16,6 +16,6 @@ If you discover a security vulnerability in SteelScript (such as an issue in the
 Instead, please report it privately using one of the following methods:
 
 1. **GitHub Private Vulnerability Reporting:** Go to the **Security** tab of this repository and click **"Report a vulnerability"** to submit a private advisory.
-2. **Direct Contact:** Reach out directly to the repository maintainer (`@bubzillabutts-tech`) so the issue can be investigated and patched before public disclosure.
+2. **Direct Contact:** Reach out directly to the repository maintainer (`@bubzillabutts-tech2`) so the issue can be investigated and patched before public disclosure.
 
 We appreciate your help keeping SteelScript and its users safe!

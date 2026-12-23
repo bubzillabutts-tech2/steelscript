@@ -14,7 +14,7 @@ def log_error(stage, what, loc, thing, how):
         os.makedirs(log_dir, exist_ok=True)
         now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         with open(os.path.join(log_dir, "errors.log"), "a", encoding="utf-8") as lf:
-            lf.write(f"[{now}] [v4.0.0] [{stage}] WHAT: {what} | FILE: {loc} | THING: {thing} | HOW: {how}\n")
+            lf.write(f"[{now}] [v5.3.0] [{stage}] WHAT: {what} | FILE: {loc} | THING: {thing} | HOW: {how}\n")
     except Exception:
         pass
 
